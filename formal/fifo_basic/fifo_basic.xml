@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2025-12-25T14:06:08" hostname="Chriss-Air.lan" package="fifo" id="0" name="basic" tests="18" errors="0" failures="0" time="4" skipped="7">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="basic" name="build execution" time="0">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:106.13-107.71" time="0" type="ASSERT" location="fifo.sv:106.13-107.71" id="a_count_diff">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:110.13-113.57" time="0" type="ASSERT" location="fifo.sv:110.13-113.57" id="a_counts">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:126.13-126.51" time="0" type="ASSERT" location="fifo.sv:126.13-126.51" id="a_empty">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:124.13-124.57" time="0" type="ASSERT" location="fifo.sv:124.13-124.57" id="a_full">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:102.13-102.49" time="0" type="ASSERT" location="fifo.sv:102.13-102.49" id="a_oflow">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:103.13-103.48" time="0" type="ASSERT" location="fifo.sv:103.13-103.48" id="a_oflow2">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:116.13-118.56" time="0" type="ASSERT" location="fifo.sv:116.13-118.56" id="a_raddr">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:134.13-134.47" time="0" type="ASSERT" location="fifo.sv:134.13-134.47" id="a_reset">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:119.13-121.56" time="0" type="ASSERT" location="fifo.sv:119.13-121.56" id="a_waddr">
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:138.13-138.59" time="0" type="ASSERT" location="fifo.sv:138.13-138.59" id="a_zero_out">
+</testcase>
+<testcase classname="basic" name="Property COVER in fifo at fifo.sv:127.13-127.56" time="0" type="COVER" location="fifo.sv:127.13-127.56" id="w_empty">
+<skipped />
+</testcase>
+<testcase classname="basic" name="Property COVER in fifo at fifo.sv:125.13-125.65" time="0" type="COVER" location="fifo.sv:125.13-125.65" id="w_full">
+<skipped />
+</testcase>
+<testcase classname="basic" name="Property ASSERT in fifo at fifo.sv:99.13-99.68" time="0" type="ASSERT" location="fifo.sv:99.13-99.68" id="w_nreset">
+</testcase>
+<testcase classname="basic" name="Property COVER in fifo at fifo.sv:131.13-131.48" time="0" type="COVER" location="fifo.sv:131.13-131.48" id="w_nzero_read">
+<skipped />
+</testcase>
+<testcase classname="basic" name="Property COVER in fifo at fifo.sv:130.13-130.48" time="0" type="COVER" location="fifo.sv:130.13-130.48" id="w_nzero_write">
+<skipped />
+</testcase>
+<testcase classname="basic" name="Property COVER in fifo at fifo.sv:189.13-189.61" time="0" type="COVER" location="fifo.sv:189.13-189.61" id="w_overfill">
+<skipped />
+</testcase>
+<testcase classname="basic" name="Property COVER in fifo at fifo.sv:135.13-135.34" time="0" type="COVER" location="fifo.sv:135.13-135.34" id="w_reset">
+<skipped />
+</testcase>
+<testcase classname="basic" name="Property COVER in fifo at fifo.sv:176.13-176.62" time="0" type="COVER" location="fifo.sv:176.13-176.62" id="w_underfill">
+<skipped />
+</testcase>
+<system-out>SBY 14:06:05 [./formal/fifo_basic] Removing directory '/Users/chris/Desktop/rtl_main_folder/formal/fifo_basic'.
+SBY 14:06:05 [./formal/fifo_basic] Copy '/Users/chris/Desktop/rtl_main_folder/src/fifo.sv' to '/Users/chris/Desktop/rtl_main_folder/formal/fifo_basic/src/fifo.sv'.
+SBY 14:06:05 [./formal/fifo_basic] engine_0: smtbmc boolector
+SBY 14:06:05 [./formal/fifo_basic] base: starting process &quot;cd ./formal/fifo_basic/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:06:05 [./formal/fifo_basic] base: finished (returncode=0)
+SBY 14:06:05 [./formal/fifo_basic] prep: starting process &quot;cd ./formal/fifo_basic/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 14:06:05 [./formal/fifo_basic] prep: finished (returncode=0)
+SBY 14:06:05 [./formal/fifo_basic] smt2: starting process &quot;cd ./formal/fifo_basic/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 14:06:06 [./formal/fifo_basic] smt2: finished (returncode=0)
+SBY 14:06:06 [./formal/fifo_basic] engine_0: starting process &quot;cd ./formal/fifo_basic; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Solver: boolector
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 14:06:06 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assertions in step 11..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assumptions in step 12..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assertions in step 12..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assumptions in step 13..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assertions in step 13..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assumptions in step 14..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assertions in step 14..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assumptions in step 15..
+SBY 14:06:07 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assertions in step 15..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assumptions in step 16..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assertions in step 16..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assumptions in step 17..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assertions in step 17..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:01  Checking assumptions in step 18..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:02  Checking assertions in step 18..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:02  Checking assumptions in step 19..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:02  Checking assertions in step 19..
+SBY 14:06:08 [./formal/fifo_basic] engine_0: ##   0:00:02  Status: passed
+SBY 14:06:08 [./formal/fifo_basic] engine_0: finished (returncode=0)
+SBY 14:06:08 [./formal/fifo_basic] engine_0: Status returned by engine: pass
+SBY 14:06:08 [./formal/fifo_basic] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY 14:06:08 [./formal/fifo_basic] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY 14:06:08 [./formal/fifo_basic] summary: engine_0 (smtbmc boolector) returned pass
+SBY 14:06:08 [./formal/fifo_basic] summary: engine_0 did not produce any traces
+SBY 14:06:08 [./formal/fifo_basic] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

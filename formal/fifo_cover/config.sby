@@ -1,0 +1,12 @@
+[options]
+mode cover
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal fifo.sv
+prep -top fifo
+
+[files]
+src/fifo.sv
