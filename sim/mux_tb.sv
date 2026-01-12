@@ -56,9 +56,14 @@ module mux_tb;
         .valid_o (valid)
     );
 
+    reg [3:0] testv, testv2;
     initial begin
         $dumpfile("scripts/wave.vcd");
         $dumpvars(0, mux_tb);
+        testv = 4'b1001;
+        $display(testv);
+        testv2 = testv >> -2;
+        $display(testv2);
 
         clk   = 0;
         enable = 0;

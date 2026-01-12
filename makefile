@@ -1,7 +1,7 @@
 .PHONY: all lint sim wave synth show clean help sta formal
 
 TOPS := mux fifo
-STA_TIME ?= 5 # default clk in ns
+STA_TIME ?= 1.5 # default clk in ns
 
 ifeq ($(TARGET),)
     ifeq ($(wildcard scripts/.last_target),)
@@ -21,7 +21,42 @@ endif
 ifeq ($(TARGET),fifo)
     TOP := fifo
     SRC := src/fifo.sv
-    SIM := 
+    SIM := fifo_tb
+endif
+
+ifeq ($(TARGET),process_element)
+    TOP := process_element
+    SRC := src/fmadd.sv src/process_element.sv src/fadd.sv src/pipeline.sv
+	FUN := sim/bf16_functions_pkg.sv
+    SIM := tb_process_element
+endif
+
+ifeq ($(TARGET),fmadd)
+    TOP := fmadd
+    SRC := src/fmadd.sv
+	FUN := sim/bf16_functions_pkg.sv
+    SIM := fmadd_tb
+endif
+
+ifeq ($(TARGET),fadd)
+    TOP := fadd
+    SRC := src/fadd.sv
+	FUN := sim/bf16_functions_pkg.sv
+    SIM := fadd_tb
+endif
+
+ifeq ($(TARGET),systolic)
+    TOP := systolic
+    SRC := src/fmadd.sv src/process_element.sv src/fadd.sv src/pipeline.sv src/systolic.sv
+	FUN := sim/bf16_functions_pkg.sv
+    SIM := systolic_tb
+endif
+
+ifeq ($(TARGET),activation_buffer)
+    TOP := activation_buffer
+    SRC := src/activation_buffer.sv
+	FUN := sim/bf16_functions_pkg.sv
+    SIM := activation_buffer_tb
 endif
 
 lint:
@@ -87,7 +122,7 @@ sim:
 	@echo " Simulation"
 	@echo "================="
 	verilator --binary -f scripts/verilator.f \
-		sim/$(SIM).sv $(SRC) \
+		sim/$(SIM).sv $(SRC) $(FUN) \
 		--top-module $(SIM)
 	./obj_dir/V$(SIM)
 	@echo "\n"
@@ -120,10 +155,28 @@ show:
 	yosys -p "\
 	read_liberty -lib scripts/NangateOpenCellLibrary_typical.lib; \
 	read_verilog -sv $(SRC); \
-	show; \
+	hierarchy -top $(TOP); \
+	flatten; \
+	proc; \
+	opt; \
+	show;"
+	@echo "\n"
+
+show-2:
+	@echo "================="
+	@echo " Show"
+	@echo "================="
+	yosys -p "\
+	read_liberty -lib scripts/NangateOpenCellLibrary_typical.lib; \
+	read_verilog -sv $(SRC); \
 	synth -top $(TOP); \
 	dfflibmap -liberty scripts/NangateOpenCellLibrary_typical.lib; \
 	abc -liberty scripts/NangateOpenCellLibrary_typical.lib; \
+	hierarchy -top $(TOP); \
+	flatten; \
+	proc; \
+	opt; \
+	show; \
 	stat; \
 	write_verilog scripts/mapped.v"
 	@echo "\n"

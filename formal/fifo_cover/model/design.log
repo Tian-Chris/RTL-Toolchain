@@ -21,24 +21,25 @@ Successfully finished Verilog frontend.
 
 2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fifo'.
 Generating RTLIL representation for module `\fifo'.
+Warning: Replacing memory \data with list of registers. See fifo.sv:41
 
 2.2.1. Analyzing design hierarchy..
 Top module:  \fifo
-Parameter \MAX_DATA = 16
+Parameter \MAX_DATA = 8'00010000
 
 2.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\addr_gen'.
-Parameter \MAX_DATA = 16
-Generating RTLIL representation for module `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000'.
-Parameter \MAX_DATA = 16
-Found cached RTLIL representation for module `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000'.
+Parameter \MAX_DATA = 8'00010000
+Generating RTLIL representation for module `$paramod\addr_gen\MAX_DATA=s8'00010000'.
+Parameter \MAX_DATA = 8'00010000
+Found cached RTLIL representation for module `$paramod\addr_gen\MAX_DATA=s8'00010000'.
 
 2.2.3. Analyzing design hierarchy..
 Top module:  \fifo
-Used module:     $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+Used module:     $paramod\addr_gen\MAX_DATA=s8'00010000
 
 2.2.4. Analyzing design hierarchy..
 Top module:  \fifo
-Used module:     $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+Used module:     $paramod\addr_gen\MAX_DATA=s8'00010000
 Removing unused module `$abstract\fifo'.
 Removing unused module `$abstract\addr_gen'.
 Removed 2 unused modules.
@@ -50,208 +51,155 @@ Module fifo directly or indirectly contains formal properties -> setting "keep" 
 Cleaned up 0 empty switches.
 
 2.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 2 switch rules as full_case in process $proc$fifo.sv:11$130 in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
-Marked 1 switch rules as full_case in process $proc$fifo.sv:96$49 in module fifo.
-Marked 2 switch rules as full_case in process $proc$fifo.sv:64$21 in module fifo.
-Marked 1 switch rules as full_case in process $proc$fifo.sv:38$11 in module fifo.
-Removed a total of 0 dead cases.
+Marked 2 switch rules as full_case in process $proc$fifo.sv:8$45 in module $paramod\addr_gen\MAX_DATA=s8'00010000.
+Removed 1 dead cases from process $proc$fifo.sv:33$42 in module fifo.
+Marked 1 switch rules as full_case in process $proc$fifo.sv:33$42 in module fifo.
+Marked 3 switch rules as full_case in process $proc$fifo.sv:37$7 in module fifo.
+Removed a total of 1 dead cases.
 
 2.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
-Removed 0 redundant assignments.
-Promoted 16 assignments to connections.
+Removed 9 redundant assignments.
+Promoted 13 assignments to connections.
 
 2.3.4. Executing PROC_INIT pass (extract init attributes).
-Found init rule in `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$proc$fifo.sv:7$133'.
+Found init rule in `$paramod\addr_gen\MAX_DATA=s8'00010000.$proc$fifo.sv:6$49'.
   Set init value: \addr = 4'0000
-Found init rule in `\fifo.$proc$fifo.sv:185$129'.
-  Set init value: \past_nren = 1'0
-Found init rule in `\fifo.$proc$fifo.sv:172$128'.
-  Set init value: \past_nwen = 1'0
-Found init rule in `\fifo.$proc$fifo.sv:62$127'.
-  Set init value: \data_count = 5'00000
 
 2.3.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst in `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$proc$fifo.sv:11$130'.
-Found async reset \rst in `\fifo.$proc$fifo.sv:64$21'.
+Found async reset \rst_n in `$paramod\addr_gen\MAX_DATA=s8'00010000.$proc$fifo.sv:8$45'.
+Found async reset \rst_n in `\fifo.$proc$fifo.sv:37$7'.
 
 2.3.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
-<suppressed ~10 debug messages>
+<suppressed ~5 debug messages>
 
 2.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$proc$fifo.sv:7$133'.
-Creating decoders for process `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$proc$fifo.sv:11$130'.
+Creating decoders for process `$paramod\addr_gen\MAX_DATA=s8'00010000.$proc$fifo.sv:6$49'.
+Creating decoders for process `$paramod\addr_gen\MAX_DATA=s8'00010000.$proc$fifo.sv:8$45'.
      1/1: $0\addr[3:0]
-Creating decoders for process `\fifo.$proc$fifo.sv:185$129'.
-Creating decoders for process `\fifo.$proc$fifo.sv:172$128'.
-Creating decoders for process `\fifo.$proc$fifo.sv:62$127'.
-Creating decoders for process `\fifo.$proc$fifo.sv:186$121'.
-     1/2: \w_overfill_EN
-     2/2: $0\past_nren[0:0]
-Creating decoders for process `\fifo.$proc$fifo.sv:173$115'.
-     1/2: \w_underfill_EN
-     2/2: $0\past_nwen[0:0]
-Creating decoders for process `\fifo.$proc$fifo.sv:96$49'.
-     1/16: \a_zero_out_EN
-     2/16: \w_reset_EN
-     3/16: \a_reset_EN
-     4/16: \w_nzero_read_EN
-     5/16: \w_nzero_write_EN
-     6/16: \w_empty_EN
-     7/16: \a_empty_EN
-     8/16: \w_full_EN
-     9/16: \a_full_EN
-    10/16: \a_waddr_EN
-    11/16: \a_raddr_EN
-    12/16: \a_counts_EN
-    13/16: \a_count_diff_EN
-    14/16: \a_oflow2_EN
-    15/16: \a_oflow_EN
-    16/16: \w_nreset_EN
-Creating decoders for process `\fifo.$proc$fifo.sv:64$21'.
-     1/1: $0\data_count[4:0]
-Creating decoders for process `\fifo.$proc$fifo.sv:38$11'.
-     1/3: $1$memwr$\data$fifo.sv:40$10_EN[7:0]$17
-     2/3: $1$memwr$\data$fifo.sv:40$10_DATA[7:0]$16
-     3/3: $1$memwr$\data$fifo.sv:40$10_ADDR[3:0]$15
+Creating decoders for process `\fifo.$proc$fifo.sv:33$42'.
+     1/1: $1$mem2reg_rd$\data$fifo.sv:33$1_DATA[7:0]$44
+Creating decoders for process `\fifo.$proc$fifo.sv:61$15'.
+Creating decoders for process `\fifo.$proc$fifo.sv:37$7'.
+     1/20: $2$mem2reg_wr$\data$fifo.sv:41$2_ADDR[3:0]$13
+     2/20: $2$mem2reg_wr$\data$fifo.sv:41$2_DATA[7:0]$14
+     3/20: $1$mem2reg_wr$\data$fifo.sv:41$2_DATA[7:0]$12
+     4/20: $1$mem2reg_wr$\data$fifo.sv:41$2_ADDR[3:0]$11
+     5/20: $0\data[15][7:0]
+     6/20: $0\data[14][7:0]
+     7/20: $0\data[13][7:0]
+     8/20: $0\data[12][7:0]
+     9/20: $0\data[11][7:0]
+    10/20: $0\data[10][7:0]
+    11/20: $0\data[9][7:0]
+    12/20: $0\data[8][7:0]
+    13/20: $0\data[7][7:0]
+    14/20: $0\data[6][7:0]
+    15/20: $0\data[5][7:0]
+    16/20: $0\data[4][7:0]
+    17/20: $0\data[3][7:0]
+    18/20: $0\data[2][7:0]
+    19/20: $0\data[1][7:0]
+    20/20: $0\data[0][7:0]
 
 2.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fifo.$mem2reg_rd$\data$fifo.sv:33$1_DATA' from process `\fifo.$proc$fifo.sv:33$42'.
 
 2.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.\addr' using process `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$proc$fifo.sv:11$130'.
-  created $adff cell `$procdff$215' with positive edge clock and positive level reset.
-Creating register for signal `\fifo.\past_nren' using process `\fifo.$proc$fifo.sv:186$121'.
-  created $dff cell `$procdff$216' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:189$9$0' using process `\fifo.$proc$fifo.sv:186$121'.
-  created $dff cell `$procdff$217' with positive edge clock.
-Creating register for signal `\fifo.\past_nwen' using process `\fifo.$proc$fifo.sv:173$115'.
-  created $dff cell `$procdff$218' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:176$8$0' using process `\fifo.$proc$fifo.sv:173$115'.
-  created $dff cell `$procdff$219' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:111$1$0' using process `\fifo.$proc$fifo.sv:96$49'.
-  created $dff cell `$procdff$220' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:112$2$0' using process `\fifo.$proc$fifo.sv:96$49'.
-  created $dff cell `$procdff$221' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:113$3$0' using process `\fifo.$proc$fifo.sv:96$49'.
-  created $dff cell `$procdff$222' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:117$4$0' using process `\fifo.$proc$fifo.sv:96$49'.
-  created $dff cell `$procdff$223' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:118$5$0' using process `\fifo.$proc$fifo.sv:96$49'.
-  created $dff cell `$procdff$224' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:120$6$0' using process `\fifo.$proc$fifo.sv:96$49'.
-  created $dff cell `$procdff$225' with positive edge clock.
-Creating register for signal `\fifo.$past$fifo.sv:121$7$0' using process `\fifo.$proc$fifo.sv:96$49'.
-  created $dff cell `$procdff$226' with positive edge clock.
-Creating register for signal `\fifo.\data_count' using process `\fifo.$proc$fifo.sv:64$21'.
-  created $adff cell `$procdff$229' with positive edge clock and positive level reset.
-Creating register for signal `\fifo.$memwr$\data$fifo.sv:40$10_ADDR' using process `\fifo.$proc$fifo.sv:38$11'.
-  created $dff cell `$procdff$230' with positive edge clock.
-Creating register for signal `\fifo.$memwr$\data$fifo.sv:40$10_DATA' using process `\fifo.$proc$fifo.sv:38$11'.
-  created $dff cell `$procdff$231' with positive edge clock.
-Creating register for signal `\fifo.$memwr$\data$fifo.sv:40$10_EN' using process `\fifo.$proc$fifo.sv:38$11'.
-  created $dff cell `$procdff$232' with positive edge clock.
+Creating register for signal `$paramod\addr_gen\MAX_DATA=s8'00010000.\addr' using process `$paramod\addr_gen\MAX_DATA=s8'00010000.$proc$fifo.sv:8$45'.
+  created $adff cell `$procdff$282' with positive edge clock and positive level reset.
+Creating register for signal `\fifo.\data[0]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$289' with positive edge clock.
+Creating register for signal `\fifo.\data[1]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$296' with positive edge clock.
+Creating register for signal `\fifo.\data[2]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$303' with positive edge clock.
+Creating register for signal `\fifo.\data[3]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$310' with positive edge clock.
+Creating register for signal `\fifo.\data[4]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$317' with positive edge clock.
+Creating register for signal `\fifo.\data[5]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$324' with positive edge clock.
+Creating register for signal `\fifo.\data[6]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$331' with positive edge clock.
+Creating register for signal `\fifo.\data[7]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$338' with positive edge clock.
+Creating register for signal `\fifo.\data[8]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$345' with positive edge clock.
+Creating register for signal `\fifo.\data[9]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$352' with positive edge clock.
+Creating register for signal `\fifo.\data[10]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$359' with positive edge clock.
+Creating register for signal `\fifo.\data[11]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$366' with positive edge clock.
+Creating register for signal `\fifo.\data[12]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$373' with positive edge clock.
+Creating register for signal `\fifo.\data[13]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$380' with positive edge clock.
+Creating register for signal `\fifo.\data[14]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$387' with positive edge clock.
+Creating register for signal `\fifo.\data[15]' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $dff cell `$procdff$394' with positive edge clock.
+Creating register for signal `\fifo.$mem2reg_wr$\data$fifo.sv:41$2_ADDR' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $adff cell `$procdff$399' with positive edge clock and positive level reset.
+Creating register for signal `\fifo.$mem2reg_wr$\data$fifo.sv:41$2_DATA' using process `\fifo.$proc$fifo.sv:37$7'.
+  created $adff cell `$procdff$404' with positive edge clock and positive level reset.
 
 2.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 2.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$proc$fifo.sv:7$133'.
-Found and cleaned up 2 empty switches in `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$proc$fifo.sv:11$130'.
-Removing empty process `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$proc$fifo.sv:11$130'.
-Removing empty process `fifo.$proc$fifo.sv:185$129'.
-Removing empty process `fifo.$proc$fifo.sv:172$128'.
-Removing empty process `fifo.$proc$fifo.sv:62$127'.
-Found and cleaned up 2 empty switches in `\fifo.$proc$fifo.sv:186$121'.
-Removing empty process `fifo.$proc$fifo.sv:186$121'.
-Found and cleaned up 2 empty switches in `\fifo.$proc$fifo.sv:173$115'.
-Removing empty process `fifo.$proc$fifo.sv:173$115'.
-Found and cleaned up 1 empty switch in `\fifo.$proc$fifo.sv:96$49'.
-Removing empty process `fifo.$proc$fifo.sv:96$49'.
-Found and cleaned up 2 empty switches in `\fifo.$proc$fifo.sv:64$21'.
-Removing empty process `fifo.$proc$fifo.sv:64$21'.
-Found and cleaned up 1 empty switch in `\fifo.$proc$fifo.sv:38$11'.
-Removing empty process `fifo.$proc$fifo.sv:38$11'.
-Cleaned up 10 empty switches.
+Removing empty process `$paramod\addr_gen\MAX_DATA=s8'00010000.$proc$fifo.sv:6$49'.
+Found and cleaned up 2 empty switches in `$paramod\addr_gen\MAX_DATA=s8'00010000.$proc$fifo.sv:8$45'.
+Removing empty process `$paramod\addr_gen\MAX_DATA=s8'00010000.$proc$fifo.sv:8$45'.
+Found and cleaned up 1 empty switch in `\fifo.$proc$fifo.sv:33$42'.
+Removing empty process `fifo.$proc$fifo.sv:33$42'.
+Removing empty process `fifo.$proc$fifo.sv:61$15'.
+Found and cleaned up 2 empty switches in `\fifo.$proc$fifo.sv:37$7'.
+Removing empty process `fifo.$proc$fifo.sv:37$7'.
+Cleaned up 5 empty switches.
 
 2.3.12. Executing OPT_EXPR pass (perform const folding).
-Optimizing module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
-<suppressed ~1 debug messages>
+Optimizing module $paramod\addr_gen\MAX_DATA=s8'00010000.
+<suppressed ~2 debug messages>
 Optimizing module fifo.
-<suppressed ~30 debug messages>
+<suppressed ~61 debug messages>
 
 2.4. Executing FUTURE pass.
 
 2.5. Executing OPT_EXPR pass (perform const folding).
-Optimizing module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+Optimizing module $paramod\addr_gen\MAX_DATA=s8'00010000.
 Optimizing module fifo.
 
 2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s8'00010000..
 Finding unused cells or wires in module \fifo..
-Removed 6 unused cells and 83 unused wires.
-<suppressed ~8 debug messages>
+Removed 25 unused cells and 97 unused wires.
+<suppressed ~27 debug messages>
 
 2.7. Executing CHECK pass (checking for obvious problems).
-Checking module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000...
+Checking module $paramod\addr_gen\MAX_DATA=s8'00010000...
 Checking module fifo...
-Found and reported 0 problems.
+Warning: Wire fifo.\count [4] is used but has no driver.
+Warning: Wire fifo.\count [3] is used but has no driver.
+Warning: Wire fifo.\count [2] is used but has no driver.
+Warning: Wire fifo.\count [1] is used but has no driver.
+Warning: Wire fifo.\count [0] is used but has no driver.
+Found and reported 5 problems.
 
 2.8. Executing OPT pass (performing simple optimizations).
 
 2.8.1. Executing OPT_EXPR pass (perform const folding).
-Optimizing module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+Optimizing module $paramod\addr_gen\MAX_DATA=s8'00010000.
 Optimizing module fifo.
 
 2.8.2. Executing OPT_MERGE pass (detect identical cells).
-Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000'.
+Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s8'00010000'.
 Finding identical cells in module `\fifo'.
-<suppressed ~69 debug messages>
-Removed a total of 23 cells.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
 
 2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
-Running muxtree optimizer on module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
-  Creating internal representation of mux trees.
-  Evaluating internal representation of mux trees.
-  Analyzing evaluation results.
-Running muxtree optimizer on module \fifo..
-  Creating internal representation of mux trees.
-  Evaluating internal representation of mux trees.
-  Analyzing evaluation results.
-    dead port 2/2 on $mux $procmux$141.
-    dead port 2/2 on $mux $procmux$147.
-Removed 2 multiplexer ports.
-<suppressed ~56 debug messages>
-
-2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
-  Optimizing cells in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
-  Optimizing cells in module \fifo.
-    Consolidated identical input bits for $mux cell $procmux$205:
-      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\data$fifo.sv:40$10_EN[7:0]$14
-      New ports: A=1'0, B=1'1, Y=$0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [0]
-      New connections: $0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [7:1] = { $0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [0] $0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [0] $0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [0] $0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [0] $0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [0] $0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [0] $0$memwr$\data$fifo.sv:40$10_EN[7:0]$14 [0] }
-  Optimizing cells in module \fifo.
-Performed a total of 1 changes.
-
-2.8.5. Executing OPT_MERGE pass (detect identical cells).
-Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000'.
-Finding identical cells in module `\fifo'.
-<suppressed ~48 debug messages>
-Removed a total of 16 cells.
-
-2.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
-Finding unused cells or wires in module \fifo..
-Removed 0 unused cells and 25 unused wires.
-<suppressed ~1 debug messages>
-
-2.8.7. Executing OPT_EXPR pass (perform const folding).
-Optimizing module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
-Optimizing module fifo.
-<suppressed ~1 debug messages>
-
-2.8.8. Rerunning OPT passes. (Maybe there is more to do..)
-
-2.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
-Running muxtree optimizer on module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
+Running muxtree optimizer on module $paramod\addr_gen\MAX_DATA=s8'00010000..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -260,32 +208,67 @@ Running muxtree optimizer on module \fifo..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~22 debug messages>
+<suppressed ~69 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\addr_gen\MAX_DATA=s8'00010000.
+  Optimizing cells in module \fifo.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s8'00010000'.
+Finding identical cells in module `\fifo'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s8'00010000..
+Finding unused cells or wires in module \fifo..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\addr_gen\MAX_DATA=s8'00010000.
+Optimizing module fifo.
+<suppressed ~2 debug messages>
+
+2.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\addr_gen\MAX_DATA=s8'00010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~69 debug messages>
 
 2.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
-  Optimizing cells in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+  Optimizing cells in module $paramod\addr_gen\MAX_DATA=s8'00010000.
   Optimizing cells in module \fifo.
 Performed a total of 0 changes.
 
 2.8.11. Executing OPT_MERGE pass (detect identical cells).
-Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000'.
+Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s8'00010000'.
 Finding identical cells in module `\fifo'.
 Removed a total of 0 cells.
 
 2.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s8'00010000..
 Finding unused cells or wires in module \fifo..
-Removed 0 unused cells and 1 unused wires.
+Removed 0 unused cells and 2 unused wires.
 <suppressed ~1 debug messages>
 
 2.8.13. Executing OPT_EXPR pass (perform const folding).
-Optimizing module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+Optimizing module $paramod\addr_gen\MAX_DATA=s8'00010000.
 Optimizing module fifo.
 
 2.8.14. Rerunning OPT passes. (Maybe there is more to do..)
 
 2.8.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
-Running muxtree optimizer on module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
+Running muxtree optimizer on module $paramod\addr_gen\MAX_DATA=s8'00010000..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -294,98 +277,84 @@ Running muxtree optimizer on module \fifo..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~22 debug messages>
+<suppressed ~69 debug messages>
 
 2.8.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
-  Optimizing cells in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+  Optimizing cells in module $paramod\addr_gen\MAX_DATA=s8'00010000.
   Optimizing cells in module \fifo.
 Performed a total of 0 changes.
 
 2.8.17. Executing OPT_MERGE pass (detect identical cells).
-Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000'.
+Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s8'00010000'.
 Finding identical cells in module `\fifo'.
 Removed a total of 0 cells.
 
 2.8.18. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s8'00010000..
 Finding unused cells or wires in module \fifo..
 
 2.8.19. Executing OPT_EXPR pass (perform const folding).
-Optimizing module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+Optimizing module $paramod\addr_gen\MAX_DATA=s8'00010000.
 Optimizing module fifo.
 
 2.8.20. Finished fast OPT passes. (There is nothing left to do.)
 
 2.9. Executing WREDUCE pass (reducing word size of cells).
-Removed top 31 bits (of 32) from port B of cell $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$add$fifo.sv:18$132 ($add).
-Removed top 28 bits (of 32) from port Y of cell $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$add$fifo.sv:18$132 ($add).
-Removed top 28 bits (of 32) from wire $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.$add$fifo.sv:18$132_Y.
-Removed top 27 bits (of 32) from port B of cell fifo.$lt$fifo.sv:67$24 ($lt).
-Removed top 31 bits (of 32) from port B of cell fifo.$add$fifo.sv:68$26 ($add).
-Removed top 27 bits (of 32) from port Y of cell fifo.$add$fifo.sv:68$26 ($add).
-Removed top 31 bits (of 32) from port B of cell fifo.$gt$fifo.sv:69$29 ($gt).
-Removed top 31 bits (of 32) from port B of cell fifo.$sub$fifo.sv:70$31 ($sub).
-Removed top 27 bits (of 32) from port Y of cell fifo.$sub$fifo.sv:70$31 ($sub).
-Removed top 27 bits (of 32) from port B of cell fifo.$ge$fifo.sv:80$38 ($ge).
-Removed top 27 bits (of 32) from port Y of cell fifo.$sub$fifo.sv:92$45 ($sub).
-Removed top 27 bits (of 32) from port B of cell fifo.$add$fifo.sv:93$46 ($add).
-Removed top 26 bits (of 32) from port Y of cell fifo.$add$fifo.sv:93$46 ($add).
-Removed top 26 bits (of 32) from port A of cell fifo.$sub$fifo.sv:93$47 ($sub).
-Removed top 25 bits (of 32) from port Y of cell fifo.$sub$fifo.sv:93$47 ($sub).
-Removed top 27 bits (of 32) from mux cell fifo.$ternary$fifo.sv:91$48 ($mux).
-Removed top 27 bits (of 32) from port B of cell fifo.$le$fifo.sv:102$63 ($le).
-Removed top 27 bits (of 32) from port B of cell fifo.$lt$fifo.sv:103$64 ($lt).
-Removed top 31 bits (of 32) from port B of cell fifo.$add$fifo.sv:112$73 ($add).
-Removed top 26 bits (of 32) from port Y of cell fifo.$add$fifo.sv:112$73 ($add).
-Removed top 26 bits (of 32) from port B of cell fifo.$eq$fifo.sv:112$74 ($eq).
-Removed top 31 bits (of 32) from port B of cell fifo.$sub$fifo.sv:113$76 ($sub).
-Removed top 26 bits (of 32) from port Y of cell fifo.$sub$fifo.sv:113$76 ($sub).
-Removed top 1 bits (of 5) from port B of cell fifo.$eq$fifo.sv:125$94 ($eq).
-Removed top 4 bits (of 5) from port B of cell fifo.$eq$fifo.sv:127$101 ($eq).
-Removed top 31 bits (of 32) from port B of cell fifo.$add$fifo.sv:118$113 ($add).
-Removed top 27 bits (of 32) from port Y of cell fifo.$add$fifo.sv:118$113 ($add).
-Removed top 31 bits (of 32) from port B of cell fifo.$add$fifo.sv:121$114 ($add).
-Removed top 27 bits (of 32) from port Y of cell fifo.$add$fifo.sv:121$114 ($add).
-Removed top 2 bits (of 7) from port Y of cell fifo.$sub$fifo.sv:93$47 ($sub).
-Removed top 1 bits (of 6) from port A of cell fifo.$sub$fifo.sv:93$47 ($sub).
-Removed top 1 bits (of 6) from port Y of cell fifo.$add$fifo.sv:93$46 ($add).
-Removed top 27 bits (of 32) from wire fifo.$0$past$fifo.sv:118$5$0[31:0]$54.
-Removed top 27 bits (of 32) from wire fifo.$0$past$fifo.sv:121$7$0[31:0]$56.
-Removed top 26 bits (of 32) from wire fifo.$add$fifo.sv:112$73_Y.
-Removed top 27 bits (of 32) from wire fifo.$add$fifo.sv:68$26_Y.
-Removed top 27 bits (of 32) from wire fifo.$add$fifo.sv:93$46_Y.
-Removed top 5 bits (of 32) from wire fifo.$past$fifo.sv:118$5$0.
-Removed top 27 bits (of 32) from wire fifo.$sub$fifo.sv:70$31_Y.
-Removed top 27 bits (of 32) from wire fifo.$sub$fifo.sv:93$47_Y.
+Removed top 31 bits (of 32) from port B of cell $paramod\addr_gen\MAX_DATA=s8'00010000.$add$fifo.sv:15$48 ($add).
+Removed top 28 bits (of 32) from port Y of cell $paramod\addr_gen\MAX_DATA=s8'00010000.$add$fifo.sv:15$48 ($add).
+Removed top 28 bits (of 32) from wire $paramod\addr_gen\MAX_DATA=s8'00010000.$add$fifo.sv:15$48_Y.
+Removed top 3 bits (of 8) from port B of cell fifo.$mod$fifo.sv:68$36 ($mod).
+Removed top 3 bits (of 8) from port B of cell fifo.$le$fifo.sv:65$28 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo.$le$fifo.sv:66$29 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo.$le$fifo.sv:66$30 ($le).
+Removed top 3 bits (of 8) from port Y of cell fifo.$sub$fifo.sv:68$34 ($sub).
+Converting cell fifo.$add$fifo.sv:68$35 ($add) from unsigned to signed.
+Removed top 3 bits (of 8) from port A of cell fifo.$add$fifo.sv:68$35 ($add).
+Removed top 2 bits (of 8) from port B of cell fifo.$add$fifo.sv:68$35 ($add).
+Removed top 1 bits (of 8) from port Y of cell fifo.$add$fifo.sv:68$35 ($add).
+Removed top 1 bits (of 4) from port B of cell fifo.$procmux$64_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fifo.$procmux$65_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fifo.$procmux$66_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fifo.$procmux$67_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell fifo.$procmux$68_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell fifo.$procmux$69_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell fifo.$procmux$70_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fifo.$procmux$156_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fifo.$procmux$170_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fifo.$procmux$185_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fifo.$procmux$201_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell fifo.$procmux$218_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell fifo.$procmux$236_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell fifo.$procmux$255_CMP0 ($eq).
 
 2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s8'00010000..
 Finding unused cells or wires in module \fifo..
-Removed 0 unused cells and 10 unused wires.
-<suppressed ~2 debug messages>
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
 
 2.11. Executing MEMORY_COLLECT pass (generating $mem cells).
 
 2.12. Executing OPT pass (performing simple optimizations).
 
 2.12.1. Executing OPT_EXPR pass (perform const folding).
-Optimizing module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+Optimizing module $paramod\addr_gen\MAX_DATA=s8'00010000.
 Optimizing module fifo.
 
 2.12.2. Executing OPT_MERGE pass (detect identical cells).
-Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000'.
+Finding identical cells in module `$paramod\addr_gen\MAX_DATA=s8'00010000'.
 Finding identical cells in module `\fifo'.
 Removed a total of 0 cells.
 
 2.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000..
+Finding unused cells or wires in module $paramod\addr_gen\MAX_DATA=s8'00010000..
 Finding unused cells or wires in module \fifo..
 
 2.12.4. Finished fast OPT passes.
 
 2.13. Printing statistics.
 
-=== $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000 ===
+=== $paramod\addr_gen\MAX_DATA=s8'00010000 ===
 
         +----------Local Count, excluding submodules.
         | 
@@ -405,87 +374,83 @@ Finding unused cells or wires in module \fifo..
 
         +----------Local Count, excluding submodules.
         | 
-      114 wires
-      402 wire bits
-       35 public wires
-       67 public wire bits
-        9 ports
-       27 port bits
-      108 cells
-        5   $add
-        1   $adff
-       18   $check
-       11   $dff
-       11   $eq
-        2   $ge
-        1   $gt
-        1   $le
-       17   $logic_and
-        9   $logic_not
-       12   $logic_or
-        2   $lt
-        1   $mem_v2
-       10   $mux
-        2   $ne
-        1   $not
-        4   $sub
+      133 wires
+      626 wire bits
+       36 public wires
+      172 public wire bits
+        6 ports
+       20 port bits
+      127 cells
+        1   $add
+        9   $check
+       16   $dff
+       32   $eq
+        3   $le
+        7   $logic_and
+        7   $logic_not
+        1   $logic_or
+        1   $mod
+       48   $mux
+        1   $pmux
+        1   $sub
         2 submodules
-        2   $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+        2   $paramod\addr_gen\MAX_DATA=s8'00010000
 
 === design hierarchy ===
 
         +----------Count including submodules.
         | 
-      118 fifo
-        5 $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+      137 fifo
+        5 $paramod\addr_gen\MAX_DATA=s8'00010000
 
         +----------Count including submodules.
         | 
-      130 wires
-      442 wire bits
-       43 public wires
-       81 public wire bits
-       17 ports
-       41 port bits
+      149 wires
+      666 wire bits
+       44 public wires
+      186 public wire bits
+       14 ports
+       34 port bits
         - memories
         - memory bits
         - processes
-      118 cells
-        7   $add
-        3   $adff
-       18   $check
-       11   $dff
-       13   $eq
-        2   $ge
-        1   $gt
-        1   $le
-       17   $logic_and
-        9   $logic_not
-       12   $logic_or
-        2   $lt
-        1   $mem_v2
-       14   $mux
-        2   $ne
-        1   $not
-        4   $sub
+      137 cells
+        3   $add
+        2   $adff
+        9   $check
+       16   $dff
+       34   $eq
+        3   $le
+        7   $logic_and
+        7   $logic_not
+        1   $logic_or
+        1   $mod
+       52   $mux
+        1   $pmux
+        1   $sub
         2 submodules
-        2   $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+        2   $paramod\addr_gen\MAX_DATA=s8'00010000
 
 2.14. Executing CHECK pass (checking for obvious problems).
-Checking module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000...
+Checking module $paramod\addr_gen\MAX_DATA=s8'00010000...
 Checking module fifo...
-Found and reported 0 problems.
+Warning: Wire fifo.\count [4] is used but has no driver.
+Warning: Wire fifo.\count [3] is used but has no driver.
+Warning: Wire fifo.\count [2] is used but has no driver.
+Warning: Wire fifo.\count [1] is used but has no driver.
+Warning: Wire fifo.\count [0] is used but has no driver.
+Found and reported 5 problems.
 
 3. Executing HIERARCHY pass (managing design hierarchy).
 Attribute `top' found on module `fifo'. Setting top module to fifo.
 
 3.1. Analyzing design hierarchy..
 Top module:  \fifo
-Used module:     $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+Used module:     $paramod\addr_gen\MAX_DATA=s8'00010000
 
 3.2. Analyzing design hierarchy..
 Top module:  \fifo
-Used module:     $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+Used module:     $paramod\addr_gen\MAX_DATA=s8'00010000
 Removed 0 unused modules.
 Module fifo directly or indirectly contains formal properties -> setting "keep" attribute.
 
@@ -494,6 +459,7 @@ Module fifo directly or indirectly contains formal properties -> setting "keep" 
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: edb681adca, CPU: user 0.14s system 0.03s, MEM: 8.89 MB peak
+Warnings: 6 unique messages, 11 total
+End of script. Logfile hash: 3141f11e19, CPU: user 0.18s system 0.04s, MEM: 8.97 MB peak
 Yosys 0.60 (git sha1 5bafeb77dc71e054fa331ab9efa613e6fb0a1c49, clang++ 16.0.0 -fPIC -O3)
-Time spent: 25% 6x opt_clean (0 sec), 24% 7x opt_expr (0 sec), ...
+Time spent: 25% 6x opt_clean (0 sec), 21% 7x opt_expr (0 sec), ...

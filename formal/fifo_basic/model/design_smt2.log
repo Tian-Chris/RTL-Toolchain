@@ -16,11 +16,11 @@ Attribute `top' found on module `fifo'. Setting top module to fifo.
 
 2.1. Analyzing design hierarchy..
 Top module:  \fifo
-Used module:     $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+Used module:     $paramod\addr_gen\MAX_DATA=s8'00010000
 
 2.2. Analyzing design hierarchy..
 Top module:  \fifo
-Used module:     $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+Used module:     $paramod\addr_gen\MAX_DATA=s8'00010000
 Removed 0 unused modules.
 Module fifo directly or indirectly contains formal properties -> setting "keep" attribute.
 
@@ -30,7 +30,7 @@ Module fifo directly or indirectly contains formal properties -> setting "keep" 
 
 5. Printing statistics.
 
-=== $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000 ===
+=== $paramod\addr_gen\MAX_DATA=s8'00010000 ===
 
         +----------Local Count, excluding submodules.
         | 
@@ -52,82 +52,76 @@ Module fifo directly or indirectly contains formal properties -> setting "keep" 
 
         +----------Local Count, excluding submodules.
         | 
-      115 wires
-      415 wire bits
-       42 public wires
-      164 public wire bits
-        9 ports
-       27 port bits
-      103 cells
-        5   $add
-        7   $anyinit
-        2   $anyseq
-       11   $assert
+      140 wires
+      633 wire bits
+       37 public wires
+      180 public wire bits
+        6 ports
+       20 port bits
+      137 cells
+        1   $add
+       16   $anyinit
+        6   $anyseq
+        6   $assert
         1   $assume
-        9   $eq
-       13   $ff
-        2   $ge
-        1   $gt
-        1   $le
-       11   $logic_and
-        9   $logic_not
-       12   $logic_or
-        2   $lt
-        1   $mem_v2
-       10   $mux
-        2   $not
-        4   $sub
+       32   $eq
+        6   $ff
+        3   $le
+        7   $logic_and
+        7   $logic_not
+        1   $logic_or
+       48   $mux
+        1   $not
+        1   $pmux
+        1   $sub
         2 submodules
-        2   $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+        2   $paramod\addr_gen\MAX_DATA=s8'00010000
 
 === design hierarchy ===
 
         +----------Count including submodules.
         | 
-      121 fifo
-        9 $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+      155 fifo
+        9 $paramod\addr_gen\MAX_DATA=s8'00010000
 
         +----------Count including submodules.
         | 
-      137 wires
-      473 wire bits
-       50 public wires
-      178 public wire bits
-       17 ports
-       41 port bits
+      162 wires
+      691 wire bits
+       45 public wires
+      194 public wire bits
+       14 ports
+       34 port bits
         - memories
         - memory bits
         - processes
-      121 cells
-        7   $add
-        7   $anyinit
-        2   $anyseq
-       11   $assert
+      155 cells
+        3   $add
+       16   $anyinit
+        6   $anyseq
+        6   $assert
         3   $assume
-       11   $eq
-       15   $ff
-        2   $ge
-        1   $gt
-        1   $le
-       11   $logic_and
-        9   $logic_not
-       12   $logic_or
-        2   $lt
-        1   $mem_v2
-       18   $mux
-        4   $not
-        4   $sub
+       34   $eq
+        8   $ff
+        3   $le
+        7   $logic_and
+        7   $logic_not
+        1   $logic_or
+       56   $mux
+        3   $not
+        1   $pmux
+        1   $sub
         2 submodules
-        2   $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+        2   $paramod\addr_gen\MAX_DATA=s8'00010000
 
 6. Executing SMT2 backend.
 
 6.1. Executing BMUXMAP pass.
 
 6.2. Executing DEMUXMAP pass.
-Creating SMT-LIBv2 representation of module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+Creating SMT-LIBv2 representation of module $paramod\addr_gen\MAX_DATA=s8'00010000.
 Creating SMT-LIBv2 representation of module fifo.
 
-End of script. Logfile hash: 5aa3abc943, CPU: user 0.03s system 0.01s, MEM: 6.01 MB peak
+End of script. Logfile hash: 3cda421c91, CPU: user 0.04s system 0.01s, MEM: 5.98 MB peak
 Yosys 0.60 (git sha1 5bafeb77dc71e054fa331ab9efa613e6fb0a1c49, clang++ 16.0.0 -fPIC -O3)
-Time spent: 68% 2x write_smt2 (0 sec), 16% 2x read_rtlil (0 sec), ...
+Time spent: 67% 2x write_smt2 (0 sec), 18% 2x read_rtlil (0 sec), ...

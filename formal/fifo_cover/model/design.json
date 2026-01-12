@@ -6,7 +6,7 @@
   "features": ["attributes", "properties"],
   "modules": [
       {
-        "name": "$paramod\\addr_gen\\MAX_DATA=s32'00000000000000000000000000010000",
+        "name": "$paramod\\addr_gen\\MAX_DATA=s8'00010000",
         "cell_sorts": [
           {
             "type": "$mux",
@@ -34,19 +34,19 @@
             ],
             "cells": [
                 {
-                  "name": "$procmux$135",
+                  "name": "$procmux$51",
                   "attributes": {
                     "full_case": "00000000000000000000000000000001",
-                    "src": "fifo.sv:15.17-15.35|fifo.sv:15.13-18.34"
+                    "src": "fifo.sv:12.17-12.35|fifo.sv:12.13-15.34"
                   },
                   "parameters": {
                     "WIDTH": "00000000000000000000000000000100"
                   }
                 },
                 {
-                  "name": "$procmux$137",
+                  "name": "$procmux$53",
                   "attributes": {
-                    "src": "fifo.sv:14.18-14.20|fifo.sv:14.14-19.12"
+                    "src": "fifo.sv:11.18-11.20|fifo.sv:11.14-16.12"
                   },
                   "parameters": {
                     "WIDTH": "00000000000000000000000000000100"
@@ -80,12 +80,12 @@
             ],
             "cells": [
                 {
-                  "name": "$procdff$215",
+                  "name": "$procdff$282",
                   "attributes": {
-                    "src": "fifo.sv:11.5-19.12"
+                    "src": "fifo.sv:8.5-16.12"
                   },
                   "parameters": {
-                    "ARST_POLARITY": "1",
+                    "ARST_POLARITY": "00000000000000000000000000000000",
                     "ARST_VALUE": "0000",
                     "CLK_POLARITY": "1",
                     "WIDTH": "00000000000000000000000000000100"
@@ -114,9 +114,9 @@
             ],
             "cells": [
                 {
-                  "name": "$eq$fifo.sv:15$131",
+                  "name": "$eq$fifo.sv:12$47",
                   "attributes": {
-                    "src": "fifo.sv:15.17-15.35"
+                    "src": "fifo.sv:12.17-12.35"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -149,9 +149,9 @@
             ],
             "cells": [
                 {
-                  "name": "$add$fifo.sv:18$132",
+                  "name": "$add$fifo.sv:15$48",
                   "attributes": {
-                    "src": "fifo.sv:18.25-18.33"
+                    "src": "fifo.sv:15.25-15.33"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -166,980 +166,14 @@
         ],
         "attributes": {
             "hdlname": "addr_gen",
-            "src": "fifo.sv:2.1-20.10"
+            "src": "fifo.sv:1.1-17.10"
         }
       },
       {
         "name": "fifo",
         "cell_sorts": [
           {
-            "type": "$check",
-            "ports": [
-                {
-                  "name": "A",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "ARGS",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "EN",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "TRG",
-                  "direction": "io",
-                  "range": [0, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "a_count_diff",
-                  "attributes": {
-                    "src": "fifo.sv:106.13-107.71"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111100",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_counts",
-                  "attributes": {
-                    "src": "fifo.sv:110.13-113.57"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111011",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_empty",
-                  "attributes": {
-                    "src": "fifo.sv:126.13-126.51"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111110110",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_full",
-                  "attributes": {
-                    "src": "fifo.sv:124.13-124.57"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111000",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_oflow",
-                  "attributes": {
-                    "src": "fifo.sv:102.13-102.49"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111110",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_oflow2",
-                  "attributes": {
-                    "src": "fifo.sv:103.13-103.48"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111101",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_raddr",
-                  "attributes": {
-                    "src": "fifo.sv:116.13-118.56"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111010",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_reset",
-                  "attributes": {
-                    "src": "fifo.sv:134.13-134.47"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111110010",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_waddr",
-                  "attributes": {
-                    "src": "fifo.sv:119.13-121.56"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111001",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "a_zero_out",
-                  "attributes": {
-                    "src": "fifo.sv:138.13-138.59"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111110000",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "w_empty",
-                  "attributes": {
-                    "src": "fifo.sv:127.13-127.56"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "cover",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111110101",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "w_full",
-                  "attributes": {
-                    "src": "fifo.sv:125.13-125.65"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "cover",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111110111",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "w_nreset",
-                  "attributes": {
-                    "src": "fifo.sv:99.13-99.68"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "assert",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111111",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "w_nzero_read",
-                  "attributes": {
-                    "src": "fifo.sv:131.13-131.48"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "cover",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111110011",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "w_nzero_write",
-                  "attributes": {
-                    "src": "fifo.sv:130.13-130.48"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "cover",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111110100",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "w_overfill",
-                  "attributes": {
-                    "src": "fifo.sv:189.13-189.61"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "cover",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111111",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "w_reset",
-                  "attributes": {
-                    "src": "fifo.sv:135.13-135.34"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "cover",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111110001",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "w_underfill",
-                  "attributes": {
-                    "src": "fifo.sv:176.13-176.62"
-                  },
-                  "parameters": {
-                    "ARGS_WIDTH": "00000000000000000000000000000000",
-                    "FLAVOR": "cover",
-                    "FORMAT": true,
-                    "PRIORITY": "11111111111111111111111111111111",
-                    "TRG_ENABLE": "00000000000000000000000000000001",
-                    "TRG_POLARITY": "1",
-                    "TRG_WIDTH": "00000000000000000000000000000001"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$dff",
-            "ports": [
-                {
-                  "name": "CLK",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "D",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "Q",
-                  "direction": "",
-                  "range": [0, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$procdff$216",
-                  "attributes": {
-                    "src": "fifo.sv:186.5-192.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$procdff$217",
-                  "attributes": {
-                    "src": "fifo.sv:186.5-192.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000100"
-                  }
-                },
-                {
-                  "name": "$procdff$218",
-                  "attributes": {
-                    "src": "fifo.sv:173.5-179.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$procdff$219",
-                  "attributes": {
-                    "src": "fifo.sv:173.5-179.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000100"
-                  }
-                },
-                {
-                  "name": "$procdff$220",
-                  "attributes": {
-                    "src": "fifo.sv:96.5-140.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000101"
-                  }
-                },
-                {
-                  "name": "$procdff$221",
-                  "attributes": {
-                    "src": "fifo.sv:96.5-140.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000101"
-                  }
-                },
-                {
-                  "name": "$procdff$222",
-                  "attributes": {
-                    "src": "fifo.sv:96.5-140.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000101"
-                  }
-                },
-                {
-                  "name": "$procdff$223",
-                  "attributes": {
-                    "src": "fifo.sv:96.5-140.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000100"
-                  }
-                },
-                {
-                  "name": "$procdff$224",
-                  "attributes": {
-                    "src": "fifo.sv:96.5-140.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000100000"
-                  }
-                },
-                {
-                  "name": "$procdff$225",
-                  "attributes": {
-                    "src": "fifo.sv:96.5-140.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000100"
-                  }
-                },
-                {
-                  "name": "$procdff$226",
-                  "attributes": {
-                    "src": "fifo.sv:96.5-140.8"
-                  },
-                  "parameters": {
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000100000"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$sub",
-            "ports": [
-                {
-                  "name": "A",
-                  "direction": "io",
-                  "range": [5, 0]
-                },
-                {
-                  "name": "B",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "Y",
-                  "direction": "",
-                  "range": [6, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$sub$fifo.sv:113$76",
-                  "attributes": {
-                    "src": "fifo.sv:113.40-113.56"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000110"
-                  }
-                },
-                {
-                  "name": "$sub$fifo.sv:70$31",
-                  "attributes": {
-                    "src": "fifo.sv:70.27-70.41"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000101"
-                  }
-                },
-                {
-                  "name": "$sub$fifo.sv:92$45",
-                  "attributes": {
-                    "src": "fifo.sv:92.24-92.37"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000100",
-                    "Y_WIDTH": "00000000000000000000000000000101"
-                  }
-                },
-                {
-                  "name": "$sub$fifo.sv:93$47",
-                  "attributes": {
-                    "src": "fifo.sv:93.24-93.48"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000100",
-                    "Y_WIDTH": "00000000000000000000000000000101"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$not",
-            "ports": [
-                {
-                  "name": "A",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "Y",
-                  "direction": "",
-                  "range": [0, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$not$fifo.sv:74$34",
-                  "attributes": {
-                    "src": "fifo.sv:74.41-74.45"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$mux",
-            "ports": [
-                {
-                  "name": "A",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "B",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "S",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "Y",
-                  "direction": "",
-                  "range": [0, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$procmux$139",
-                  "attributes": {
-                    "src": "fifo.sv:188.13-188.17|fifo.sv:188.9-191.12"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$procmux$143",
-                  "attributes": {
-                    "src": "fifo.sv:188.13-188.17|fifo.sv:188.9-191.12"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$procmux$149",
-                  "attributes": {
-                    "src": "fifo.sv:175.13-175.17|fifo.sv:175.9-178.12"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$procmux$152",
-                  "attributes": {
-                    "full_case": "00000000000000000000000000000001",
-                    "src": "fifo.sv:97.13-97.17|fifo.sv:97.9-139.12"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$procmux$199",
-                  "attributes": {
-                    "src": "fifo.sv:69.18-69.47|fifo.sv:69.14-70.42"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000101"
-                  }
-                },
-                {
-                  "name": "$procmux$202",
-                  "attributes": {
-                    "full_case": "00000000000000000000000000000001",
-                    "src": "fifo.sv:67.18-67.54|fifo.sv:67.14-70.42"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000101"
-                  }
-                },
-                {
-                  "name": "$procmux$205",
-                  "attributes": {
-                    "full_case": "00000000000000000000000000000001",
-                    "src": "fifo.sv:39.13-39.16|fifo.sv:39.9-40.34"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$procmux$208",
-                  "attributes": {
-                    "full_case": "00000000000000000000000000000001",
-                    "src": "fifo.sv:39.13-39.16|fifo.sv:39.9-40.34"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000001000"
-                  }
-                },
-                {
-                  "name": "$procmux$211",
-                  "attributes": {
-                    "full_case": "00000000000000000000000000000001",
-                    "src": "fifo.sv:39.13-39.16|fifo.sv:39.9-40.34"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000100"
-                  }
-                },
-                {
-                  "name": "$ternary$fifo.sv:91$48",
-                  "attributes": {
-                    "src": "fifo.sv:91.24-93.48"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000101"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$ne",
-            "ports": [
-                {
-                  "name": "A",
-                  "direction": "io",
-                  "range": [4, 0]
-                },
-                {
-                  "name": "B",
-                  "direction": "io",
-                  "range": [4, 0]
-                },
-                {
-                  "name": "Y",
-                  "direction": "",
-                  "range": [0, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$ne$fifo.sv:176$118",
-                  "attributes": {
-                    "src": "fifo.sv:176.46-176.54"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000100",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$ne$fifo.sv:189$124",
-                  "attributes": {
-                    "src": "fifo.sv:189.45-189.53"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000100",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$adff",
-            "ports": [
-                {
-                  "name": "ARST",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "CLK",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "D",
-                  "direction": "io",
-                  "range": [5, 0]
-                },
-                {
-                  "name": "Q",
-                  "direction": "",
-                  "range": [5, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$procdff$229",
-                  "attributes": {
-                    "src": "fifo.sv:64.5-71.8"
-                  },
-                  "parameters": {
-                    "ARST_POLARITY": "1",
-                    "ARST_VALUE": "00000",
-                    "CLK_POLARITY": "1",
-                    "WIDTH": "00000000000000000000000000000101"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$lt",
-            "ports": [
-                {
-                  "name": "A",
-                  "direction": "io",
-                  "range": [4, 0]
-                },
-                {
-                  "name": "B",
-                  "direction": "io",
-                  "range": [5, 0]
-                },
-                {
-                  "name": "Y",
-                  "direction": "",
-                  "range": [0, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$lt$fifo.sv:103$64",
-                  "attributes": {
-                    "src": "fifo.sv:103.31-103.47"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000101",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$lt$fifo.sv:67$24",
-                  "attributes": {
-                    "src": "fifo.sv:67.33-67.54"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000101",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$logic_or",
-            "ports": [
-                {
-                  "name": "A",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "B",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "Y",
-                  "direction": "",
-                  "range": [0, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$logic_or$fifo.sv:106$69",
-                  "attributes": {
-                    "src": "fifo.sv:106.35-107.70"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:110$72",
-                  "attributes": {
-                    "src": "fifo.sv:110.31-111.52"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:110$75",
-                  "attributes": {
-                    "src": "fifo.sv:110.31-112.56"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:110$78",
-                  "attributes": {
-                    "src": "fifo.sv:110.31-113.56"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:116$81",
-                  "attributes": {
-                    "src": "fifo.sv:116.30-117.51"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:116$83",
-                  "attributes": {
-                    "src": "fifo.sv:116.30-118.55"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:119$86",
-                  "attributes": {
-                    "src": "fifo.sv:119.30-120.51"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:119$88",
-                  "attributes": {
-                    "src": "fifo.sv:119.30-121.55"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:126$98",
-                  "attributes": {
-                    "src": "fifo.sv:126.30-126.50"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:47$19",
-                  "attributes": {
-                    "src": "fifo.sv:47.18-47.30"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:55$20",
-                  "attributes": {
-                    "src": "fifo.sv:55.18-55.30"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_or$fifo.sv:99$62",
-                  "attributes": {
-                    "src": "fifo.sv:99.31-99.67"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$paramod\\addr_gen\\MAX_DATA=s32'00000000000000000000000000010000",
+            "type": "$paramod\\addr_gen\\MAX_DATA=s8'00010000",
             "ports": [
                 {
                   "name": "addr",
@@ -1157,7 +191,7 @@
                   "range": [0, 0]
                 },
                 {
-                  "name": "rst",
+                  "name": "rst_n",
                   "direction": "io",
                   "range": [0, 0]
                 }
@@ -1186,42 +220,494 @@
             ]
           },
           {
-            "type": "$gt",
+            "type": "$sub",
             "ports": [
                 {
                   "name": "A",
                   "direction": "io",
-                  "range": [5, 0]
+                  "range": [4, 0]
                 },
                 {
                   "name": "B",
                   "direction": "io",
-                  "range": [0, 0]
+                  "range": [4, 0]
                 },
                 {
                   "name": "Y",
                   "direction": "",
-                  "range": [0, 0]
+                  "range": [5, 0]
                 }
             ],
             "cells": [
                 {
-                  "name": "$gt$fifo.sv:69$29",
+                  "name": "$sub$fifo.sv:68$34",
                   "attributes": {
-                    "src": "fifo.sv:69.33-69.47"
+                    "src": "fifo.sv:68.39-68.50"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
+                    "A_WIDTH": "00000000000000000000000000000100",
                     "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000101"
                   }
                 }
             ]
           },
           {
-            "type": "$ge",
+            "type": "$check",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "ARGS",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "EN",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "TRG",
+                  "direction": "io",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "count_check",
+                  "attributes": {
+                    "src": "fifo.sv:68.9-68.74"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111001",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "empty_check",
+                  "attributes": {
+                    "src": "fifo.sv:70.9-70.51"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "full_check",
+                  "attributes": {
+                    "src": "fifo.sv:69.9-69.56"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111000",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "impos_state",
+                  "attributes": {
+                    "src": "fifo.sv:67.9-67.48"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111010",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "overflow_data",
+                  "attributes": {
+                    "src": "fifo.sv:65.9-65.49"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111100",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "overflow_ptr",
+                  "attributes": {
+                    "src": "fifo.sv:66.9-66.72"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111011",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "rst",
+                  "attributes": {
+                    "src": "fifo.sv:64.9-64.107"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111101",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "rst_h",
+                  "attributes": {
+                    "src": "fifo.sv:62.9-62.29"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "rst_l",
+                  "attributes": {
+                    "src": "fifo.sv:63.9-63.30"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111110",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$pmux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [128, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [8, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procmux$55",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "S_WIDTH": "00000000000000000000000000010000",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$dff",
+            "ports": [
+                {
+                  "name": "CLK",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "D",
+                  "direction": "io",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "Q",
+                  "direction": "",
+                  "range": [8, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procdff$289",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$296",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$303",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$310",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$317",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$324",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$331",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$338",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$345",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$352",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$359",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$366",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$373",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$380",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$387",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$394",
+                  "attributes": {
+                    "src": "fifo.sv:37.5-43.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$mod",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [5, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [8, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$mod$fifo.sv:68$36",
+                  "attributes": {
+                    "src": "fifo.sv:68.38-68.73"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000001000",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000101",
+                    "Y_WIDTH": "00000000000000000000000000001000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$add",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [5, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [6, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [7, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$add$fifo.sv:68$35",
+                  "attributes": {
+                    "src": "fifo.sv:68.39-68.61"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000000101",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000000110",
+                    "Y_WIDTH": "00000000000000000000000000000111"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$le",
             "ports": [
                 {
                   "name": "A",
@@ -1241,9 +727,9 @@
             ],
             "cells": [
                 {
-                  "name": "$ge$fifo.sv:80$38",
+                  "name": "$le$fifo.sv:65$28",
                   "attributes": {
-                    "src": "fifo.sv:80.35-80.57"
+                    "src": "fifo.sv:65.31-65.48"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1254,9 +740,22 @@
                   }
                 },
                 {
-                  "name": "$ge$fifo.sv:91$44",
+                  "name": "$le$fifo.sv:66$29",
                   "attributes": {
-                    "src": "fifo.sv:91.24-91.38"
+                    "src": "fifo.sv:66.31-66.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$le$fifo.sv:66$30",
+                  "attributes": {
+                    "src": "fifo.sv:66.53-66.71"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1289,9 +788,9 @@
             ],
             "cells": [
                 {
-                  "name": "$eq$fifo.sv:106$65",
+                  "name": "$eq$fifo.sv:32$4",
                   "attributes": {
-                    "src": "fifo.sv:106.35-106.53"
+                    "src": "fifo.sv:32.21-32.38"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1302,61 +801,23 @@
                   }
                 },
                 {
-                  "name": "$eq$fifo.sv:107$66",
+                  "name": "$eq$fifo.sv:68$37",
                   "attributes": {
-                    "src": "fifo.sv:107.35-107.52"
+                    "src": "fifo.sv:68.29-68.73"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
                     "A_WIDTH": "00000000000000000000000000000101",
                     "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000101",
+                    "B_WIDTH": "00000000000000000000000000001000",
                     "Y_WIDTH": "00000000000000000000000000000001"
                   }
                 },
                 {
-                  "name": "$eq$fifo.sv:111$71",
+                  "name": "$procmux$101_CMP0",
                   "attributes": {
-                    "src": "fifo.sv:111.31-111.52"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000101",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$eq$fifo.sv:112$74",
-                  "attributes": {
-                    "src": "fifo.sv:112.31-112.56"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000110",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$eq$fifo.sv:113$77",
-                  "attributes": {
-                    "src": "fifo.sv:113.31-113.56"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000100000",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$eq$fifo.sv:117$80",
-                  "attributes": {
-                    "src": "fifo.sv:117.30-117.51"
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1367,22 +828,10 @@
                   }
                 },
                 {
-                  "name": "$eq$fifo.sv:118$82",
+                  "name": "$procmux$110_CMP0",
                   "attributes": {
-                    "src": "fifo.sv:118.30-118.55"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000100000",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$eq$fifo.sv:120$85",
-                  "attributes": {
-                    "src": "fifo.sv:120.30-120.51"
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1393,41 +842,394 @@
                   }
                 },
                 {
-                  "name": "$eq$fifo.sv:121$87",
+                  "name": "$procmux$120_CMP0",
                   "attributes": {
-                    "src": "fifo.sv:121.30-121.55"
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
                     "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000100000",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$eq$fifo.sv:125$94",
-                  "attributes": {
-                    "src": "fifo.sv:125.45-125.64"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
                     "B_SIGNED": "00000000000000000000000000000000",
                     "B_WIDTH": "00000000000000000000000000000100",
                     "Y_WIDTH": "00000000000000000000000000000001"
                   }
                 },
                 {
-                  "name": "$eq$fifo.sv:127$101",
+                  "name": "$procmux$131_CMP0",
                   "attributes": {
-                    "src": "fifo.sv:127.45-127.55"
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$143_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$156_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$170_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$185_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$201_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$218_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$236_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$255_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
                     "B_SIGNED": "00000000000000000000000000000000",
                     "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$56_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$57_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$58_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$59_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$60_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$61_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$62_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$63_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$64_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$65_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$66_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$67_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$68_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$69_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$70_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:33.20-33.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$80_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$86_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$93_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
                     "Y_WIDTH": "00000000000000000000000000000001"
                   }
                 }
@@ -1454,9 +1256,9 @@
             ],
             "cells": [
                 {
-                  "name": "$logic_and$fifo.sv:107$68",
+                  "name": "$logic_and$fifo.sv:64$19",
                   "attributes": {
-                    "src": "fifo.sv:107.35-107.70"
+                    "src": "fifo.sv:64.41-64.61"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1467,9 +1269,9 @@
                   }
                 },
                 {
-                  "name": "$logic_and$fifo.sv:125$93",
+                  "name": "$logic_and$fifo.sv:64$21",
                   "attributes": {
-                    "src": "fifo.sv:125.30-125.41"
+                    "src": "fifo.sv:64.41-64.74"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1480,9 +1282,9 @@
                   }
                 },
                 {
-                  "name": "$logic_and$fifo.sv:125$95",
+                  "name": "$logic_and$fifo.sv:64$23",
                   "attributes": {
-                    "src": "fifo.sv:125.30-125.64"
+                    "src": "fifo.sv:64.41-64.87"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1493,9 +1295,9 @@
                   }
                 },
                 {
-                  "name": "$logic_and$fifo.sv:127$100",
+                  "name": "$logic_and$fifo.sv:64$25",
                   "attributes": {
-                    "src": "fifo.sv:127.30-127.41"
+                    "src": "fifo.sv:64.41-64.96"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1506,9 +1308,9 @@
                   }
                 },
                 {
-                  "name": "$logic_and$fifo.sv:127$102",
+                  "name": "$logic_and$fifo.sv:64$26",
                   "attributes": {
-                    "src": "fifo.sv:127.30-127.55"
+                    "src": "fifo.sv:64.41-64.105"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1519,35 +1321,9 @@
                   }
                 },
                 {
-                  "name": "$logic_and$fifo.sv:130$103",
+                  "name": "$logic_and$fifo.sv:66$31",
                   "attributes": {
-                    "src": "fifo.sv:130.35-130.47"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000001000",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:131$104",
-                  "attributes": {
-                    "src": "fifo.sv:131.35-131.47"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000001000",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:134$107",
-                  "attributes": {
-                    "src": "fifo.sv:134.30-134.46"
+                    "src": "fifo.sv:66.31-66.71"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1558,113 +1334,9 @@
                   }
                 },
                 {
-                  "name": "$logic_and$fifo.sv:138$110",
+                  "name": "$logic_and$fifo.sv:67$32",
                   "attributes": {
-                    "src": "fifo.sv:138.33-138.48"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:138$112",
-                  "attributes": {
-                    "src": "fifo.sv:138.33-138.58"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:176$119",
-                  "attributes": {
-                    "src": "fifo.sv:176.33-176.61"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:189$125",
-                  "attributes": {
-                    "src": "fifo.sv:189.32-189.60"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:67$25",
-                  "attributes": {
-                    "src": "fifo.sv:67.18-67.54"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:69$30",
-                  "attributes": {
-                    "src": "fifo.sv:69.18-69.47"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:74$35",
-                  "attributes": {
-                    "src": "fifo.sv:74.20-74.45"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:80$39",
-                  "attributes": {
-                    "src": "fifo.sv:80.20-80.57"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_and$fifo.sv:82$43",
-                  "attributes": {
-                    "src": "fifo.sv:82.20-82.50"
+                    "src": "fifo.sv:67.33-67.46"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1692,9 +1364,9 @@
             ],
             "cells": [
                 {
-                  "name": "$eq$fifo.sv:107$67",
+                  "name": "$eq$fifo.sv:31$3",
                   "attributes": {
-                    "src": "fifo.sv:107.56-107.70"
+                    "src": "fifo.sv:31.21-31.31"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1703,20 +1375,9 @@
                   }
                 },
                 {
-                  "name": "$eq$fifo.sv:110$70",
+                  "name": "$eq$fifo.sv:64$20",
                   "attributes": {
-                    "src": "fifo.sv:110.31-110.41"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$eq$fifo.sv:116$79",
-                  "attributes": {
-                    "src": "fifo.sv:116.30-116.40"
+                    "src": "fifo.sv:64.65-64.74"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1725,9 +1386,9 @@
                   }
                 },
                 {
-                  "name": "$eq$fifo.sv:119$84",
+                  "name": "$eq$fifo.sv:64$22",
                   "attributes": {
-                    "src": "fifo.sv:119.30-119.40"
+                    "src": "fifo.sv:64.78-64.87"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1736,9 +1397,9 @@
                   }
                 },
                 {
-                  "name": "$logic_not$fifo.sv:124$89",
+                  "name": "$logic_not$fifo.sv:34$5",
                   "attributes": {
-                    "src": "fifo.sv:124.30-124.35"
+                    "src": "fifo.sv:34.19-34.24"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1747,9 +1408,9 @@
                   }
                 },
                 {
-                  "name": "$logic_not$fifo.sv:125$92",
+                  "name": "$logic_not$fifo.sv:35$6",
                   "attributes": {
-                    "src": "fifo.sv:125.37-125.41"
+                    "src": "fifo.sv:35.19-35.25"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1758,9 +1419,9 @@
                   }
                 },
                 {
-                  "name": "$logic_not$fifo.sv:126$96",
+                  "name": "$logic_not$fifo.sv:63$16",
                   "attributes": {
-                    "src": "fifo.sv:126.30-126.36"
+                    "src": "fifo.sv:63.23-63.29"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1769,20 +1430,9 @@
                   }
                 },
                 {
-                  "name": "$logic_not$fifo.sv:127$99",
+                  "name": "$logic_not$fifo.sv:67$33",
                   "attributes": {
-                    "src": "fifo.sv:127.37-127.41"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$logic_not$fifo.sv:99$58",
-                  "attributes": {
-                    "src": "fifo.sv:99.31-99.37"
+                    "src": "fifo.sv:67.31-67.47"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
@@ -1793,133 +1443,12 @@
             ]
           },
           {
-            "type": "$le",
+            "type": "$logic_or",
             "ports": [
                 {
                   "name": "A",
                   "direction": "io",
-                  "range": [5, 0]
-                },
-                {
-                  "name": "B",
-                  "direction": "io",
-                  "range": [5, 0]
-                },
-                {
-                  "name": "Y",
-                  "direction": "",
                   "range": [0, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "$le$fifo.sv:102$63",
-                  "attributes": {
-                    "src": "fifo.sv:102.31-102.48"
-                  },
-                  "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000101",
-                    "Y_WIDTH": "00000000000000000000000000000001"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$mem_v2",
-            "ports": [
-                {
-                  "name": "RD_ADDR",
-                  "direction": "io",
-                  "range": [4, 0]
-                },
-                {
-                  "name": "RD_ARST",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "RD_CLK",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "RD_DATA",
-                  "direction": "",
-                  "range": [8, 0]
-                },
-                {
-                  "name": "RD_EN",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "RD_SRST",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "WR_ADDR",
-                  "direction": "io",
-                  "range": [4, 0]
-                },
-                {
-                  "name": "WR_CLK",
-                  "direction": "io",
-                  "range": [0, 0]
-                },
-                {
-                  "name": "WR_DATA",
-                  "direction": "io",
-                  "range": [8, 0]
-                },
-                {
-                  "name": "WR_EN",
-                  "direction": "io",
-                  "range": [8, 0]
-                }
-            ],
-            "cells": [
-                {
-                  "name": "data",
-                  "attributes": {
-                    "src": "fifo.sv:37.15-37.19"
-                  },
-                  "parameters": {
-                    "ABITS": "00000000000000000000000000000100",
-                    "INIT": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                    "MEMID": "\\data",
-                    "OFFSET": "00000000000000000000000000000000",
-                    "RD_ARST_VALUE": "xxxxxxxx",
-                    "RD_CE_OVER_SRST": "0",
-                    "RD_CLK_ENABLE": "0",
-                    "RD_CLK_POLARITY": "0",
-                    "RD_COLLISION_X_MASK": "0",
-                    "RD_INIT_VALUE": "xxxxxxxx",
-                    "RD_PORTS": "00000000000000000000000000000001",
-                    "RD_SRST_VALUE": "xxxxxxxx",
-                    "RD_TRANSPARENCY_MASK": "0",
-                    "RD_WIDE_CONTINUATION": "0",
-                    "SIZE": "00000000000000000000000000010000",
-                    "WIDTH": "00000000000000000000000000001000",
-                    "WR_CLK_ENABLE": "1",
-                    "WR_CLK_POLARITY": "1",
-                    "WR_PORTS": "00000000000000000000000000000001",
-                    "WR_PRIORITY_MASK": "0",
-                    "WR_WIDE_CONTINUATION": "0"
-                  }
-                }
-            ]
-          },
-          {
-            "type": "$add",
-            "ports": [
-                {
-                  "name": "A",
-                  "direction": "io",
-                  "range": [5, 0]
                 },
                 {
                   "name": "B",
@@ -1929,73 +1458,512 @@
                 {
                   "name": "Y",
                   "direction": "",
-                  "range": [6, 0]
+                  "range": [0, 0]
                 }
             ],
             "cells": [
                 {
-                  "name": "$add$fifo.sv:112$73",
+                  "name": "$logic_or$fifo.sv:64$27",
                   "attributes": {
-                    "src": "fifo.sv:112.40-112.56"
+                    "src": "fifo.sv:64.31-64.106"
                   },
                   "parameters": {
                     "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
+                    "A_WIDTH": "00000000000000000000000000000001",
                     "B_SIGNED": "00000000000000000000000000000000",
                     "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000110"
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$mux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [8, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$287",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
                   }
                 },
                 {
-                  "name": "$add$fifo.sv:118$113",
+                  "name": "$auto$proc_dff.cc:242:proc_dff$294",
                   "attributes": {
-                    "src": "fifo.sv:118.45-118.54"
+
                   },
                   "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000101"
+                    "WIDTH": "00000000000000000000000000001000"
                   }
                 },
                 {
-                  "name": "$add$fifo.sv:121$114",
+                  "name": "$auto$proc_dff.cc:242:proc_dff$301",
                   "attributes": {
-                    "src": "fifo.sv:121.45-121.54"
+
                   },
                   "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000101"
+                    "WIDTH": "00000000000000000000000000001000"
                   }
                 },
                 {
-                  "name": "$add$fifo.sv:68$26",
+                  "name": "$auto$proc_dff.cc:242:proc_dff$308",
                   "attributes": {
-                    "src": "fifo.sv:68.27-68.41"
+
                   },
                   "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000101",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000001",
-                    "Y_WIDTH": "00000000000000000000000000000101"
+                    "WIDTH": "00000000000000000000000000001000"
                   }
                 },
                 {
-                  "name": "$add$fifo.sv:93$46",
+                  "name": "$auto$proc_dff.cc:242:proc_dff$315",
                   "attributes": {
-                    "src": "fifo.sv:93.24-93.40"
+
                   },
                   "parameters": {
-                    "A_SIGNED": "00000000000000000000000000000000",
-                    "A_WIDTH": "00000000000000000000000000000100",
-                    "B_SIGNED": "00000000000000000000000000000000",
-                    "B_WIDTH": "00000000000000000000000000000101",
-                    "Y_WIDTH": "00000000000000000000000000000101"
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$322",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$329",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$336",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$343",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$350",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$357",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$364",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$371",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$378",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$385",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$auto$proc_dff.cc:242:proc_dff$392",
+                  "attributes": {
+
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$100",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$102",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$109",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$111",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$119",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$121",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$130",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$132",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$142",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$144",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$155",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$157",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$169",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$171",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$184",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$186",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$200",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$202",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$217",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$219",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$235",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$237",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$254",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$256",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$274",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$276",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$79",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$81",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$85",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$87",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$92",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:41.13-41.32"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$94",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "fifo.sv:40.17-40.20|fifo.sv:40.14-42.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
                   }
                 }
             ]
@@ -2005,7 +1973,7 @@
             "keep": "00000000000000000000000000000001",
             "hdlname": "fifo",
             "top": "00000000000000000000000000000001",
-            "src": "fifo.sv:23.1-197.10"
+            "src": "fifo.sv:19.1-72.10"
         }
       }
   ]

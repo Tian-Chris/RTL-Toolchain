@@ -4,174 +4,165 @@ $var integer 32 t smt_step $end
 $var event 1 ! smt_clock $end
 $scope module fifo $end
 $scope module _witness_ $end
-$var wire 4 n0 anyinit_procdff_217 $end
-$var wire 4 n1 anyinit_procdff_219 $end
-$var wire 8 n2 anyseq_auto_setundef_cc_533_execute_493 $end
-$var wire 4 n3 anyseq_auto_setundef_cc_533_execute_495 $end
+$var wire 8 n0 anyseq_auto_setundef_cc_533_execute_513 $end
 $upscope $end
-$var wire 1 n4 a_count_diff_EN $end
-$var wire 1 n5 a_counts_EN $end
-$var wire 1 n6 a_empty_EN $end
-$var wire 1 n7 a_full_EN $end
-$var wire 1 n8 a_oflow2_EN $end
-$var wire 1 n9 a_oflow_EN $end
-$var wire 1 n10 a_raddr_EN $end
-$var wire 1 n11 a_reset_EN $end
-$var wire 1 n12 a_waddr_EN $end
-$var wire 1 n13 a_zero_out_EN $end
-$var wire 1 n14 clk $end
-$var wire 5 n15 count $end
-$var wire 8 n47 data<0> $end
-$var wire 8 n46 data<1> $end
-$var wire 5 n16 data_count $end
-$var wire 1 n17 empty $end
+$var wire 1 n1 clk $end
+$var wire 5 n2 count $end
+$var wire 1 n3 count_check_EN $end
+$var wire 8 n4 data<0> $end
+$var wire 8 n5 data<10> $end
+$var wire 8 n6 data<11> $end
+$var wire 8 n7 data<12> $end
+$var wire 8 n8 data<13> $end
+$var wire 8 n9 data<14> $end
+$var wire 8 n10 data<15> $end
+$var wire 8 n11 data<1> $end
+$var wire 8 n12 data<2> $end
+$var wire 8 n13 data<3> $end
+$var wire 8 n14 data<4> $end
+$var wire 8 n15 data<5> $end
+$var wire 8 n16 data<6> $end
+$var wire 8 n17 data<7> $end
+$var wire 8 n18 data<8> $end
+$var wire 8 n19 data<9> $end
+$var wire 1 n20 empty $end
+$var wire 1 n21 empty_check_EN $end
 $scope module fifo_reader $end
-$var wire 4 n18 addr $end
-$var wire 1 n19 clk $end
-$var wire 1 n20 en $end
-$var wire 1 n21 rst $end
-$upscope $end
-$scope module fifo_writer $end
 $var wire 4 n22 addr $end
 $var wire 1 n23 clk $end
 $var wire 1 n24 en $end
-$var wire 1 n25 rst $end
+$var wire 1 n25 rst_n $end
 $upscope $end
-$var wire 1 n26 full $end
-$var wire 1 n27 past_nren $end
-$var wire 1 n28 past_nwen $end
-$var wire 4 n29 raddr $end
-$var wire 8 n30 rdata $end
-$var wire 1 n31 ren $end
-$var wire 1 n32 rskip $end
-$var wire 1 n33 rst $end
-$var wire 1 n34 w_empty_EN $end
-$var wire 1 n35 w_full_EN $end
-$var wire 1 n36 w_nreset_EN $end
-$var wire 1 n37 w_nzero_read_EN $end
-$var wire 1 n38 w_nzero_write_EN $end
-$var wire 1 n39 w_overfill_EN $end
-$var wire 1 n40 w_reset_EN $end
-$var wire 1 n41 w_underfill_EN $end
-$var wire 4 n42 waddr $end
-$var wire 8 n43 wdata $end
-$var wire 1 n44 wen $end
-$var wire 1 n45 wskip $end
+$scope module fifo_writer $end
+$var wire 4 n26 addr $end
+$var wire 1 n27 clk $end
+$var wire 1 n28 en $end
+$var wire 1 n29 rst_n $end
+$upscope $end
+$var wire 1 n30 full $end
+$var wire 1 n31 full_check_EN $end
+$var wire 1 n32 impos_state_EN $end
+$var wire 1 n33 overflow_data_EN $end
+$var wire 1 n34 overflow_ptr_EN $end
+$var wire 8 n35 rdata $end
+$var wire 1 n36 ren $end
+$var wire 4 n37 rptr $end
+$var wire 1 n38 rst_EN $end
+$var wire 1 n39 rst_h_EN $end
+$var wire 1 n40 rst_l_EN $end
+$var wire 1 n41 rst_n $end
+$var wire 8 n42 wdata $end
+$var wire 1 n43 wen $end
+$var wire 4 n44 wptr $end
 $upscope $end
 $enddefinitions $end
 #0
 1!
 b00000000000000000000000000000000 t
-b1 n14
-b1 n19
+b1 n1
 b1 n23
-b0000 n0
-b0000 n1
-b00000000 n2
-b0000 n3
-b1 n4
-b1 n5
-b1 n6
-b1 n7
-b1 n8
-b1 n9
-b1 n10
-b0 n11
-b1 n12
-b0 n13
-b00000 n15
-b00000 n16
-b1 n17
-b0000 n18
+b1 n27
+b00000000 n0
+b00000 n2
+b1 n3
+b00000000 n4
+b00000000 n5
+b00000000 n6
+b00000000 n7
+b00000000 n8
+b00000000 n9
+b00000000 n10
+b00000000 n11
+b00000000 n12
+b00000000 n13
+b00000000 n14
+b00000000 n15
+b00000000 n16
+b00000000 n17
+b00000000 n18
+b00000000 n19
 b1 n20
-b0 n21
+b1 n21
 b0000 n22
-b1 n24
-b0 n25
-b0 n26
-b0 n27
-b0 n28
-b0000 n29
-b00000010 n30
+b0 n24
+b1 n25
+b0000 n26
+b1 n28
+b1 n29
+b0 n30
 b1 n31
-b0 n32
-b0 n33
+b1 n32
+b1 n33
 b1 n34
-b1 n35
-b1 n36
-b1 n37
+b00000000 n35
+b0 n36
+b0000 n37
 b1 n38
 b1 n39
-b0 n40
+b1 n40
 b1 n41
-b0000 n42
-b00000010 n43
-b1 n44
-b0 n45
-b00000000 n46
-b00000010 n47
+b00000000 n42
+b1 n43
+b0000 n44
 #5
-b0 n14
-b0 n19
+b0 n1
 b0 n23
+b0 n27
 #10
 1!
 b00000000000000000000000000000001 t
-b1 n14
-b1 n19
+b1 n1
 b1 n23
-b0000 n0
-b0000 n1
-b00000000 n2
-b0000 n3
-b1 n4
-b1 n5
-b1 n6
-b1 n7
-b1 n8
-b1 n9
-b1 n10
-b0 n11
-b1 n12
-b0 n13
-b00000 n15
-b00000 n16
-b1 n17
-b0001 n18
-b0 n20
-b0 n21
-b0001 n22
+b1 n27
+b00000000 n0
+b00000 n2
+b1 n3
+b00000000 n4
+b00000000 n5
+b00000000 n6
+b00000000 n7
+b00000000 n8
+b00000000 n9
+b00000000 n10
+b00000000 n11
+b00000000 n12
+b00000000 n13
+b00000000 n14
+b00000000 n15
+b00000000 n16
+b00000000 n17
+b00000000 n18
+b00000000 n19
+b1 n20
+b1 n21
+b0000 n22
 b0 n24
 b0 n25
-b0 n26
-b0 n27
-b0 n28
-b0001 n29
-b00000000 n30
-b0 n31
-b0 n32
-b0 n33
+b0000 n26
+b1 n28
+b0 n29
+b0 n30
+b1 n31
+b1 n32
+b1 n33
 b1 n34
-b1 n35
-b1 n36
-b1 n37
+b00000000 n35
+b0 n36
+b0000 n37
 b1 n38
 b1 n39
-b0 n40
-b1 n41
-b0001 n42
-b00000000 n43
-b0 n44
-b0 n45
-b00000000 n46
-b00000010 n47
+b1 n40
+b0 n41
+b00000000 n42
+b1 n43
+b0000 n44
 #15
-b0 n14
-b0 n19
+b0 n1
 b0 n23
+b0 n27
 #20
 1!
 b00000000000000000000000000000010 t
-b1 n14
-b1 n19
+b1 n1
 b1 n23
+b1 n27

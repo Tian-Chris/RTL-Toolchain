@@ -16,11 +16,11 @@ Attribute `top' found on module `fifo'. Setting top module to fifo.
 
 2.1. Analyzing design hierarchy..
 Top module:  \fifo
-Used module:     $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+Used module:     $paramod\addr_gen\MAX_DATA=s8'00010000
 
 2.2. Analyzing design hierarchy..
 Top module:  \fifo
-Used module:     $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+Used module:     $paramod\addr_gen\MAX_DATA=s8'00010000
 Removed 0 unused modules.
 Module fifo directly or indirectly contains formal properties -> setting "keep" attribute.
 
@@ -30,7 +30,7 @@ Module fifo directly or indirectly contains formal properties -> setting "keep" 
 
 5. Printing statistics.
 
-=== $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000 ===
+=== $paramod\addr_gen\MAX_DATA=s8'00010000 ===
 
         +----------Local Count, excluding submodules.
         | 
@@ -52,82 +52,67 @@ Module fifo directly or indirectly contains formal properties -> setting "keep" 
 
         +----------Local Count, excluding submodules.
         | 
-       82 wires
-      194 wire bits
-       38 public wires
-       82 public wire bits
-        9 ports
-       27 port bits
-       66 cells
-        1   $add
-        2   $anyinit
-        2   $anyseq
+      122 wires
+      601 wire bits
+       37 public wires
+      180 public wire bits
+        6 ports
+       20 port bits
+      112 cells
+       16   $anyinit
+        3   $anyseq
         1   $assume
-        7   $cover
-        3   $eq
-       12   $ff
-        1   $ge
-        1   $gt
-       13   $logic_and
-        3   $logic_not
-        2   $logic_or
-        1   $lt
-        1   $mem_v2
-       11   $mux
-        2   $ne
-        2   $not
-        1   $sub
+        2   $cover
+       31   $eq
+        3   $ff
+        6   $logic_not
+       48   $mux
+        1   $not
+        1   $pmux
         2 submodules
-        2   $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+        2   $paramod\addr_gen\MAX_DATA=s8'00010000
 
 === design hierarchy ===
 
         +----------Count including submodules.
         | 
-       84 fifo
-        9 $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+      130 fifo
+        9 $paramod\addr_gen\MAX_DATA=s8'00010000
 
         +----------Count including submodules.
         | 
-      104 wires
-      252 wire bits
-       46 public wires
-       96 public wire bits
-       17 ports
-       41 port bits
+      144 wires
+      659 wire bits
+       45 public wires
+      194 public wire bits
+       14 ports
+       34 port bits
         - memories
         - memory bits
         - processes
-       84 cells
-        3   $add
-        2   $anyinit
-        2   $anyseq
+      130 cells
+        2   $add
+       16   $anyinit
+        3   $anyseq
         3   $assume
-        7   $cover
-        5   $eq
-       14   $ff
-        1   $ge
-        1   $gt
-       13   $logic_and
-        3   $logic_not
-        2   $logic_or
-        1   $lt
-        1   $mem_v2
-       19   $mux
-        2   $ne
-        4   $not
-        1   $sub
+        2   $cover
+       33   $eq
+        5   $ff
+        6   $logic_not
+       56   $mux
+        3   $not
+        1   $pmux
         2 submodules
-        2   $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000
+        2   $paramod\addr_gen\MAX_DATA=s8'00010000
 
 6. Executing SMT2 backend.
 
 6.1. Executing BMUXMAP pass.
 
 6.2. Executing DEMUXMAP pass.
-Creating SMT-LIBv2 representation of module $paramod\addr_gen\MAX_DATA=s32'00000000000000000000000000010000.
+Creating SMT-LIBv2 representation of module $paramod\addr_gen\MAX_DATA=s8'00010000.
 Creating SMT-LIBv2 representation of module fifo.
 
-End of script. Logfile hash: 68036c5a77, CPU: user 0.03s system 0.01s, MEM: 6.01 MB peak
+End of script. Logfile hash: aa950a1116, CPU: user 0.04s system 0.01s, MEM: 5.90 MB peak
 Yosys 0.60 (git sha1 5bafeb77dc71e054fa331ab9efa613e6fb0a1c49, clang++ 16.0.0 -fPIC -O3)
-Time spent: 68% 2x write_smt2 (0 sec), 16% 2x read_rtlil (0 sec), ...
+Time spent: 74% 2x write_smt2 (0 sec), 13% 2x read_rtlil (0 sec), ...

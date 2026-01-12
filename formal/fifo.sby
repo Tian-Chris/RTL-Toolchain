@@ -8,12 +8,14 @@ basic cover : default
 [options]
 cover:
 mode cover
+
 --
 prove:
 mode prove
 --
 bmc: 
 mode bmc
+
 --
 
 [engines]
